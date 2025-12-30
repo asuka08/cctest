@@ -1,0 +1,563 @@
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@700;900&display=swap');
+
+:root {
+  /* Paper & Ink Colors */
+  --paper: #f7f3eb;
+  --paper-dark: #ebe5d8;
+  --paper-aged: #e8dcc8;
+  --ink: #1a1714;
+  --ink-light: #3d3632;
+  --ink-faded: #6b6259;
+
+  /* Accent Colors */
+  --accent-red: #c94c4c;
+  --accent-red-dark: #a13939;
+  --accent-gold: #c9a227;
+  --accent-green: #4a7c59;
+
+  /* Functional */
+  --shadow: rgba(26, 23, 20, 0.12);
+  --shadow-strong: rgba(26, 23, 20, 0.25);
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Crimson Pro', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 18px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--ink);
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Main App Container */
+.app {
+  max-width: 600px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--paper);
+  position: relative;
+  padding: var(--space-xl) var(--space-lg);
+  box-shadow:
+    -20px 0 60px rgba(0, 0, 0, 0.3),
+    20px 0 60px rgba(0, 0, 0, 0.3);
+}
+
+/* Paper Texture Overlay */
+.paper-texture {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.4;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  z-index: 1;
+}
+
+.app > *:not(.paper-texture) {
+  position: relative;
+  z-index: 2;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-lg);
+  position: relative;
+}
+
+.header-accent {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: var(--accent-red);
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.title-main {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  color: var(--ink);
+  text-shadow: 2px 2px 0 var(--paper-dark);
+}
+
+.title-sub {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--ink-faded);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.date-stamp {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--ink-faded);
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--ink-faded);
+  transform: rotate(2deg);
+}
+
+/* Input Section */
+.todo-input-wrapper {
+  margin-bottom: var(--space-xl);
+}
+
+.input-container {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--paper-dark);
+  border: 2px solid var(--ink);
+  transition: all 0.3s ease;
+}
+
+.input-container.focused {
+  background: var(--paper);
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: translate(-2px, -2px);
+}
+
+.input-prefix {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink-light);
+  user-select: none;
+}
+
+.todo-input {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--ink);
+}
+
+.todo-input::placeholder {
+  color: var(--ink-faded);
+  font-style: italic;
+}
+
+.add-btn {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 0;
+}
+
+.add-btn:hover:not(:disabled) {
+  background: var(--accent-red);
+}
+
+.add-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.input-underline {
+  height: 2px;
+  background: var(--paper-aged);
+  margin-top: 2px;
+}
+
+.input-underline-active {
+  height: 100%;
+  background: var(--accent-red);
+  transform-origin: left;
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--paper-aged);
+}
+
+.filter-btn {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: var(--space-xs) var(--space-sm);
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--ink-faded);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  border-radius: 0;
+}
+
+.filter-btn:hover {
+  color: var(--ink);
+}
+
+.filter-btn.active {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--paper-dark);
+}
+
+.filter-btn .count {
+  font-size: 0.6rem;
+  opacity: 0.6;
+}
+
+/* Todo List */
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-height: 300px;
+}
+
+/* Todo Item */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.todo-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, transparent 97%, var(--paper-aged) 97%);
+  pointer-events: none;
+}
+
+.todo-item:hover {
+  background: var(--paper-dark);
+}
+
+.todo-item.completed {
+  background: var(--paper-aged);
+  border-style: dashed;
+}
+
+.todo-item.completed .todo-text {
+  color: var(--ink-faded);
+}
+
+.todo-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+/* Checkbox */
+.checkbox {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  border-radius: 0;
+  padding: 0;
+}
+
+.checkbox:hover {
+  background: var(--paper-dark);
+  transform: scale(1.05);
+}
+
+.checkbox.checked {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.checkmark {
+  width: 18px;
+  height: 18px;
+  stroke: var(--paper);
+}
+
+/* Todo Text */
+.todo-text {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  color: var(--ink);
+  flex: 1;
+  position: relative;
+  word-break: break-word;
+}
+
+.strike-through {
+  position: absolute;
+  top: 50%;
+  left: -4px;
+  right: -4px;
+  height: 2px;
+  background: var(--ink-faded);
+  transform: rotate(-0.5deg);
+  animation: strikethrough 0.3s ease forwards;
+}
+
+@keyframes strikethrough {
+  from {
+    transform: scaleX(0) rotate(-0.5deg);
+    transform-origin: left;
+  }
+  to {
+    transform: scaleX(1) rotate(-0.5deg);
+    transform-origin: left;
+  }
+}
+
+/* Edit Input */
+.edit-input {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px dashed var(--ink);
+  background: var(--paper);
+  outline: none;
+  color: var(--ink);
+  border-radius: 0;
+}
+
+/* Todo Actions */
+.todo-actions {
+  display: flex;
+  gap: var(--space-xs);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.todo-item:hover .todo-actions {
+  opacity: 1;
+}
+
+.action-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  color: var(--ink-faded);
+  transition: all 0.2s ease;
+  border-radius: 0;
+  padding: 0;
+}
+
+.action-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.action-btn:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.delete-btn:hover {
+  color: var(--accent-red);
+  border-color: var(--accent-red);
+}
+
+/* Paper Edge Effect */
+.paper-edge {
+  position: absolute;
+  right: -2px;
+  top: 10%;
+  bottom: 10%;
+  width: 4px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--paper-aged) 20%,
+    var(--paper-dark) 50%,
+    var(--paper-aged) 80%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.todo-item:hover .paper-edge {
+  opacity: 1;
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl) var(--space-md);
+  text-align: center;
+  color: var(--ink-faded);
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-md);
+  opacity: 0.3;
+}
+
+.empty-state p {
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+/* Footer */
+.footer {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-lg);
+  text-align: center;
+  position: relative;
+}
+
+.footer-line {
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--ink-faded) 20%,
+    var(--ink-faded) 80%,
+    transparent
+  );
+}
+
+.footer p {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faded);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  html {
+    font-size: 16px;
+  }
+
+  .app {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .paper-texture {
+    width: 100%;
+    left: 0;
+    transform: none;
+  }
+
+  .title-main {
+    font-size: 2.5rem;
+  }
+
+  .date-stamp {
+    position: static;
+    margin-top: var(--space-md);
+    display: inline-block;
+    transform: rotate(0);
+  }
+
+  .todo-actions {
+    opacity: 1;
+  }
+}
+
+/* Selection */
+::selection {
+  background: var(--accent-gold);
+  color: var(--ink);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--paper-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ink-faded);
+  border: 2px solid var(--paper-dark);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-light);
+}
